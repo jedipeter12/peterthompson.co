@@ -13,3 +13,9 @@
 !jpc/**
 !pmt/
 !pmt/**
+
+# Product pages are intentionally unpublished. Keep these exclusions after the
+# directory allowlists so a future file with the same path is not deployed.
+/kit.html
+/jp/kit.html
+/pmt/kit.html
