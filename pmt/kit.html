@@ -161,6 +161,21 @@
       letter-spacing: -0.03em;
     }
 
+    .kit-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .kit-meta span {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.25rem 0.65rem;
+    }
+
     .short-description {
       color: var(--muted);
       margin: 0 0 1rem;
@@ -186,6 +201,37 @@
       margin: 0.5rem 0 0;
     }
 
+    .kit-note,
+    .closet-score {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .kit-note strong,
+    .closet-score strong {
+      color: var(--text);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+    }
+
+    .social-links a {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .affiliate-disclosure {
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
     .buy-button {
       display: inline-flex;
       align-items: center;
@@ -203,6 +249,12 @@
     .buy-button:hover {
       background: var(--pmt-hover);
       transform: translateY(-1px);
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid #C8A97A;
+      outline-offset: 3px;
     }
 
     .coming-soon {
@@ -258,7 +310,7 @@
       <nav>
         <a href="/">Home</a>
         <span class="divider">|</span>
-        <a href="/kit.html">Kit</a>
+        <a href="/pmt/kit.html" aria-current="page">Kit</a>
         <span class="divider">|</span>
         <a href="/contact.html">Contact</a>
       </nav>
@@ -273,6 +325,12 @@
         <p>
           Practical gear, training tools, preparedness items, and everyday-use kit that fits the PMT side of the house.
         </p>
+      </section>
+
+      <!-- Add an affiliate disclosure here, beneath the Kit introduction, only when instructed. -->
+
+      <section class="kit-grid" aria-label="PMT kit items">
+        <!-- Add verified equipment entries here. See AGENTS.md for the card pattern. -->
       </section>
 
       <section class="coming-soon" aria-labelledby="pmt-kit-status">
