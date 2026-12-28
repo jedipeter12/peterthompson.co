@@ -14,8 +14,8 @@ PAGES = (
     "jp/index.html",
     "jpc/index.html",
     "pmt/index.html",
-    "pmt/kit.html",
 )
+UNPUBLISHED_PAGES = {"kit.html", "jp/kit.html", "pmt/kit.html"}
 EXPECTED_PUBLISH_RULES = (
     "*",
     "!index.html",
@@ -133,6 +133,9 @@ class SiteParser(HTMLParser):
             return
         if target.is_dir():
             target /= "index.html"
+        if self.page.as_posix() in PAGES and target.relative_to(ROOT).as_posix() in UNPUBLISHED_PAGES:
+            self.errors.append(f"{self.page}:{line}: public page links to unpublished Kit page: {value}")
+            return
         if not target.is_file():
             self.errors.append(f"{self.page}:{line}: missing local target: {value}")
 
@@ -142,7 +145,7 @@ def check_pages(errors):
         page = Path(name)
         path = ROOT / page
         if not path.is_file():
-            errors.append(f"{page}: expected page is missing")
+            errors.append(f"{page}: expected public page is missing")
             continue
         parser = SiteParser(page, errors)
         parser.feed(path.read_text(encoding="utf-8"))

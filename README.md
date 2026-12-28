@@ -21,12 +21,15 @@ python3 scripts/check_site.py
 git diff --check
 ```
 
-The site check validates local page and image paths, image alt attributes,
+The site check validates published page and image paths, image alt attributes,
 new-tab link safety, trailing whitespace, high-confidence credential patterns,
 and the reviewed Cloudflare publication rules. It does not verify that external
 websites are live or replace a desktop and mobile visual review. Pull requests
 and pushes to `main` run the check in GitHub Actions. Deployment is a separate
 action.
+
+For the unpublished PMT Kit page, run `SiteParser` as described in `AGENTS.md`
+after each update.
 
 Agents should read `AGENTS.md` before editing. The PR template records the
 visitor-facing result, checks, and publication impact.
