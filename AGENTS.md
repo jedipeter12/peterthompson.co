@@ -77,9 +77,10 @@ requirements from a task title.
   `affiliate-disclosure` class only when the owner instructs you to display it;
   no disclosure text is currently approved. Verify the disclosure and links
   before any later publication request.
-- After each update, run `python3 scripts/check_site.py` (which checks the
-  unpublished PMT Kit page too) and `git diff --check`, and inspect desktop and
-  mobile widths when a browser is available.
+- After each update, check the Kit page's local paths with `SiteParser` in
+  `scripts/check_site.py` (the main site check covers published pages), run
+  `python3 scripts/check_site.py` and `git diff --check`, and inspect desktop
+  and mobile widths when a browser is available.
 
 Copy this card and delete any elements for unknown fields before saving:
 
